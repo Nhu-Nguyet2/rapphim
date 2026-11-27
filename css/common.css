@@ -1,0 +1,455 @@
+/* ==========================================================================
+   CSS CHO TOÀN BỘ HỆ THỐNG & GIAO DIỆN DANH MỤC PHIM (DANHMUCPHIM.PHP)
+   Chuẩn thiết kế theo nguyên mẫu JN Cinema (Nhóm 7)
+   ========================================================================== */
+
+:root {
+    --bg-color: #f7f4ee;
+    --header-bg: #4b3d36;
+    --banner-bg: #423630;
+    --text-color: #2c1a11;
+    --primary-color: #be8e61;
+    --primary-hover: #a5784e;
+    --link-color: #faedcd;
+    --card-bg: #ffffff;
+    --border-color: #ebdcd0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   1. HEADER / NAVIGATION
+   ========================================================================== */
+header {
+    background-color: var(--header-bg);
+    padding: 15px 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-link,
+.nav-link:link,
+.nav-link:visited {
+    color: var(--link-color) !important;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #e59935 !important;
+}
+
+/* ==========================================================================
+   2. PROMO BANNER TRANG
+   ========================================================================== */
+.promo-banner {
+    background-color: var(--banner-bg);
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.promo-banner h1 {
+    color: #e59935;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.promo-banner p {
+    color: #d1c7bd;
+    font-size: 13.5px;
+    margin: 0;
+}
+
+/* ==========================================================================
+   3. CONTAINER CHÍNH & SECTION HEADER
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 35px auto 40px auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #2c1d17;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* --- THANH LỌC THỂ LOẠI (KHỚP CHUẨN ẢNH VÀ QUY TRÌNH FORM GET) --- */
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-box {
+    background: #ffffff;
+    border: 1px solid #dcd3c8;
+    border-radius: 8px;
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.filter-box label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c1d17;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.filter-select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.btn-filter {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 18px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-filter:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   4. LƯỚI DANH SÁCH PHIM (MOVIE GRID 4 CỘT)
+   ========================================================================== */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.movie-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px 12px 0 0;
+    background-color: #eee;
+}
+
+.movie-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.movie-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c1d17;
+    margin-bottom: 6px;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.movie-meta {
+    font-size: 12.5px;
+    color: #777;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+/* Khung 2 nút bấm ngang hàng phía dưới card */
+.card-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.btn-detail {
+    flex: 1;
+    text-align: center;
+    padding: 9px 0;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.btn-detail:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-booking {
+    flex: 1;
+    text-align: center;
+    padding: 9px 0;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: 1.5px solid var(--primary-color);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.btn-booking:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   5. THANH TIỆN ÍCH DƯỚI LƯỚI PHIM (FEATURES BAR)
+   ========================================================================== */
+.features-bar {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    padding: 24px 20px;
+    margin-top: 45px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.feature-item h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #2c1d17;
+    margin-bottom: 6px;
+}
+
+.feature-item p {
+    font-size: 12.5px;
+    color: #777;
+    margin: 0;
+}
+
+/* ==========================================================================
+   6. FOOTER JN CINEMA
+   ========================================================================== */
+.jn-footer {
+    background-color: #423630;
+    color: #d1c7bd;
+    padding-top: 45px;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-col-brand {
+    flex: 1.3;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.logo-icon {
+    background: #e59935;
+    color: #423630;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    padding-left: 2px;
+}
+
+.logo-text {
+    font-size: 22px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.logo-text strong {
+    color: #e59935;
+}
+
+.footer-desc {
+    color: #c0b3a8;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    max-width: 280px;
+}
+
+.footer-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.footer-links, .footer-info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li, .footer-info li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #c0b3a8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #e59935;
+}
+
+.footer-info li {
+    color: #c0b3a8;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 0;
+    background-color: #352822;
+}
+
+.footer-bottom-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8c7f76;
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .features-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 12px 20px;
+    }
+    .nav-menu {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+    .features-bar {
+        grid-template-columns: 1fr;
+    }
+    .footer-container {
+        flex-direction: column;
+    }
+    .footer-bottom-container {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}

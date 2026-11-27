@@ -1,0 +1,300 @@
+/* =========================================================
+   CSS CHO TRANG QUẢN TRỊ NGƯỜI DÙNG (ADMIN-QUANLYNGUOIDUNG.PHP)
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f6f3eb;
+    color: #333;
+}
+
+header {
+    background-color: #4b3d36;
+    color: #fff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 26px;
+    color: #4b3d36;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    font-size: 15px;
+    color: #555;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #eae1d7;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #c78d59;
+}
+
+.form-section {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eae1d7;
+}
+
+.form-title {
+    font-size: 20px;
+    color: #4b3d36;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b3d36;
+}
+
+.form-group input, 
+.form-group select {
+    padding: 12px 15px;
+    border: 1px solid #e2d7cc;
+    background-color: #f9f6f0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    border-color: #c78d59;
+}
+
+.btn-submit {
+    margin-top: 25px;
+    background-color: #be8e61;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #a67a50;
+}
+
+
+/* --- THANH ĐIỀU HƯỚNG HEADER ADMIN --- */
+.header-nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.header-link {
+    color: #faedcd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.header-link:hover,
+.header-link.active-link {
+    color: #e59935;
+}
+
+/* --- THÔNG BÁO ALERT --- */
+.alert {
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.required {
+    color: #d9534f;
+}
+
+/* --- BẢNG DANH SÁCH NGƯỜI DÙNG ĐỘNG --- */
+.table-section {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eae1d7;
+    margin-top: 35px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.user-table th {
+    background-color: #4b3d36;
+    color: #faedcd;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.user-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee5dc;
+    font-size: 14px;
+    color: #333;
+}
+
+.user-table tr:hover {
+    background-color: #faf6f0;
+}
+
+.badge-role {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-role-admin {
+    background-color: #be8e61;
+    color: #ffffff;
+}
+
+.badge-role-nguoidung {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+.badge-role-khoa {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.badge-tier {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.badge-tier-vvip {
+    background-color: #ffeaa7;
+    color: #d63031;
+    border: 1px solid #fdcb6e;
+}
+
+.badge-tier-vip {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.badge-tier-member {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+.btn-delete {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #e74c3c;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+}
+
+.text-muted {
+    color: #999;
+    font-size: 13px;
+    font-style: italic;
+}

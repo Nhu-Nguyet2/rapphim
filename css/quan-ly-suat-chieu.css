@@ -1,0 +1,372 @@
+/* =====================================================
+   admin.css - CSS cho các trang quản lý (admin)
+   Gộp từ: common.css + quan-ly-crud-admin.css
+   Phần 1: dùng chung (màu, layout, bảng, modal)
+   Phần 2: riêng cho trang CRUD (tìm kiếm, KPI, panel chi tiết)
+   ===================================================== */
+
+/* ########## PHẦN 1: DÙNG CHUNG ########## */
+
+/* =====================================================
+   common.css - CSS DÙNG CHUNG cho mọi trang quản lý
+   Gồm: biến màu, khung layout, menu trái, bảng, badge,
+        nút bấm và modal (hộp form)
+   ===================================================== */
+
+:root {
+    --bg: #f8f4e9;
+    --panel: #ffffff;
+    --panel-2: #f1e6d3;
+    --gold: #c68b59;
+    --velvet: #b5544a;
+    --green: #6b8f5e;
+    --text: #2c1a11;
+    --muted: #8c7a6b;
+    --line: #e2d7c5;
+}
+/* ===== CSS NỀN CƠ BẢN (dùng chung cho cả 3 trang) ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button {
+    cursor: pointer;
+}
+.layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
+}
+/* ===== SIDEBAR ===== */
+.sidebar {
+    background: var(--bg);
+    border-right: 1px solid var(--line);
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+}
+.logo {
+    display: block;
+    font-size: 24px;
+    color: var(--gold);
+    padding: 0 24px;
+    margin-bottom: 30px;
+    text-decoration: none;
+}
+.nav-group {
+    padding: 0 12px;
+}
+.nav-label {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 10px 12px 6px;
+    letter-spacing: 0.5px;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 2px;
+}
+.nav-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line);
+}
+.nav-item.active {
+    background: var(--panel-2);
+    color: var(--text);
+}
+.nav-item.active .dot {
+    background: var(--gold);
+}
+.nav-item:hover {
+    color: var(--text);
+}
+.admin-card {
+    margin-top: auto;
+    padding: 14px 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+.admin-card b {
+    color: var(--text);
+    display: block;
+    font-size: 14px;
+}
+/* ===== MAIN ===== */
+.content {
+    padding: 28px 36px;
+}
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 22px;
+}
+.page-head h1 {
+    font-size: 30px;
+    letter-spacing: 0.5px;
+}
+.page-head p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+.btn-add {
+    background: var(--gold);
+    color: #2c1a11;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    display: inline-block;
+}
+.btn-add:hover {
+    background: #a0683b;
+}
+/* ===== TABLE ===== */
+.table-wrap {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+thead th {
+    text-align: left;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+}
+tbody td {
+    padding: 14px 18px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+}
+tbody tr:last-child td {
+    border-bottom: none;
+}
+tbody tr {
+    cursor: pointer;
+    transition: background 0.12s;
+}
+tbody tr:hover {
+    background: var(--panel-2);
+}
+.row-actions {
+    white-space: nowrap;
+}
+.row-actions .icon-btn + .icon-btn {
+    margin-left: 8px;
+}
+.icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-btn:hover {
+    color: var(--text);
+    border-color: var(--gold);
+}
+.icon-btn.danger:hover {
+    color: var(--velvet);
+    border-color: var(--velvet);
+}
+/* ===== MODAL: hộp form "+ Thêm mới" ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+.modal-overlay.open {
+    display: flex;
+}
+.modal-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    width: 90%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+}
+.modal-header h3 {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+}
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--muted);
+    cursor: pointer;
+}
+.form-group {
+    margin-bottom: 14px;
+}
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    font-family: inherit;
+}
+.form-group textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.btn-primary {
+    background: var(--gold);
+    color: #2c1a11;
+    font-weight: 700;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.badge.active {
+    background: rgba(107, 143, 94, 0.15);
+    color: var(--green);
+}
+/* ===== MODAL: hiện khi link trỏ tới id của nó (:target) ===== */
+.modal-overlay:target {
+    display: flex;
+}
+a.btn-secondary,
+a.btn-primary {
+    display: inline-block;
+}
+/* ########## PHẦN 2: RIÊNG CHO TRANG CRUD ADMIN ########## */
+
+/* =====================================================
+   quan-ly-crud-admin.css - CSS RIÊNG cho các trang CRUD admin
+   Gồm: thanh tìm kiếm/lọc, ô thống kê, panel chi tiết...
+   (load SAU common.css)
+   ===================================================== */
+
+/* ===== TOOLBAR: tìm kiếm + lọc ===== */
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.search-box {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 14px;
+}
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 14px;
+    width: 100%;
+}
+.search-box input::placeholder {
+    color: var(--muted);
+}
+select.filter {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.admin-section.active {
+    display: block;
+}
+td small {
+    color: var(--muted);
+}
+/* ===== HIỆU ỨNG: dùng cho .admin-section ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+/* Bổ sung bản sửa: nút Lưu trong modal đổi từ <a> sang <button> nhưng giữ nguyên giao diện */
+button.btn-primary{border:none;cursor:pointer;font:inherit;display:inline-block;text-decoration:none}
+button.btn-secondary{border:none;cursor:pointer;font:inherit;display:inline-block;text-decoration:none}

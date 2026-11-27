@@ -1,0 +1,192 @@
+/* ======================================================
+   TRANG CHỌN GHẾ - JN CINEMA
+   ====================================================== */
+.booking-page { padding: 28px 0 0; }
+
+/* ---------- CÁC BƯỚC ĐẶT VÉ ---------- */
+.steps { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.steps li { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--brown-600); }
+.steps li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-2); font-size: 13px; }
+.steps li.done span { background: var(--ok); color: #fff; }
+.steps li.current { color: var(--brown-800); }
+.steps li.current span { background: var(--brown-800); color: #fff; }
+.steps li + li::before { content: ""; width: 28px; height: 2px; background: var(--line); margin-right: 4px; }
+
+.booking-layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+
+/* ---------- THÔNG TIN PHIM & CHỌN SUẤT ---------- */
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.pick-card { padding: 20px 22px; margin-bottom: 20px; }
+.pick-card h1 { font-size: 24px; line-height: 1.25; }
+.pick-card .sub { color: var(--brown-600); font-size: 14px; margin: 2px 0 16px; }
+.pick-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+.pick-card .field label { display: block; font-size: 12px; font-weight: 600; color: var(--brown-600); margin-bottom: 4px; }
+.pick-card .field select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); font-size: 15px; font-family: inherit; color: var(--brown-800); }
+.showtime-label { font-size: 12px; font-weight: 600; color: var(--brown-600); margin-bottom: 6px; }
+.showtime-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.showtime-chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brown-800); line-height: 1.25; text-align: center; }
+.showtime-chip small { display: block; font-weight: 400; font-size: 11.5px; color: var(--brown-600); }
+.showtime-chip.active { background: var(--brown-800); border-color: var(--brown-800); color: #fff; }
+.showtime-chip.active small { color: var(--amber); }
+
+/* ---------- MÀN HÌNH & SƠ ĐỒ GHẾ ---------- */
+.hall { padding: 28px 22px 22px; }
+.screen { width: min(520px, 90%); margin: 0 auto 8px; text-align: center; color: var(--brown-600); font-size: 13px; font-weight: 600; }
+.screen-bar { height: 10px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: linear-gradient(var(--amber), rgba(242,184,102,0)); box-shadow: 0 -10px 30px rgba(242,184,102,.55); margin-bottom: 6px; }
+.screen-light { height: 46px; margin: 0 auto 18px; width: min(560px, 94%); background: linear-gradient(rgba(242,184,102,.22), transparent); clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+
+.seat-scroll { overflow-x: auto; padding-bottom: 6px; }
+.seats-matrix { display: flex; flex-direction: column; gap: 8px; align-items: center; min-width: max-content; margin: 0 auto; }
+.seat-row { display: flex; align-items: center; gap: 6px; }
+.row-label { width: 22px; text-align: center; font-weight: 700; color: var(--brown-600); font-size: 13px; }
+.aisle { width: 20px; }
+
+.seat { width: 36px; height: 34px; border: 1.5px solid var(--line); background: #fff; color: var(--brown-800); border-radius: 8px 8px 4px 4px; font-size: 11px; font-weight: 600; cursor: pointer; transition: background .15s, transform .1s; }
+.seat:hover:not(.booked):not(.selected) { background: var(--cream-2); transform: translateY(-2px); }
+.seat.vip { background: #fbe3c5; border-color: #e6bd8a; color: var(--primary-hover); }
+.seat.couple { width: 78px; background: #f6d6d6; border-color: #e0a8a8; color: #8a2a2a; }
+.seat.selected { background: var(--ok); border-color: var(--ok); color: #fff; }
+.seat.booked { background: #dcd6cd; border-color: #dcd6cd; color: #a0988e; cursor: not-allowed; text-decoration: line-through; }
+
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-item i { width: 20px; height: 18px; border-radius: 5px 5px 3px 3px; border: 1.5px solid var(--line); background: #fff; display: inline-block; }
+.legend-item i.vip { background: #fbe3c5; border-color: #e6bd8a; }
+.legend-item i.couple { background: #f6d6d6; border-color: #e0a8a8; width: 30px; }
+.legend-item i.sel { background: var(--ok); border-color: var(--ok); }
+.legend-item i.bk { background: #dcd6cd; border-color: #dcd6cd; }
+
+/* ---------- KHUNG THÔNG TIN ĐẶT VÉ (bên phải) ---------- */
+.summary { position: sticky; top: 88px; overflow: hidden; }
+.summary-top { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 18px; background: var(--brown-800); color: #fff; }
+.summary-top .poster { border-radius: 8px; }
+.summary-top .poster-fallback { font-size: 11px; padding: 6px; }
+.summary-top h2 { font-size: 17px; line-height: 1.3; }
+.summary-top p { font-size: 13px; color: #dccab6; margin-top: 4px; }
+.summary-body { padding: 18px; }
+.sum-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px; border-bottom: 1px dashed var(--line); }
+.sum-row span:first-child { color: var(--brown-600); flex: none; }
+.sum-row span:last-child { text-align: right; font-weight: 600; }
+.price-lines { margin: 12px 0; min-height: 24px; font-size: 14px; }
+.price-line { display: flex; justify-content: space-between; padding: 3px 0; color: var(--brown-600); }
+.sum-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-weight: 700; font-size: 15px; border-top: 2px solid var(--brown-800); }
+.sum-total strong { font-size: 22px; color: var(--caramel-dark); }
+.hold { display: flex; justify-content: space-between; font-size: 13px; color: var(--brown-600); margin-bottom: 12px; }
+.hold b { color: var(--danger); font-variant-numeric: tabular-nums; }
+.btn-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+
+/* ---------- HỘP THOẠI XÁC NHẬN ---------- */
+.modal { position: fixed; inset: 0; background: rgba(42,29,21,.65); display: none; place-items: center; z-index: 150; padding: 16px; }
+.modal.show { display: grid; }
+.modal-box { background: #fff; border-radius: 18px; width: min(420px, 100%); overflow: hidden; }
+.modal-head { background: var(--ok); color: #fff; text-align: center; padding: 22px 16px; }
+.modal-head .tick { font-size: 36px; }
+.modal-head h3 { font-size: 20px; }
+.ticket { padding: 20px 22px; }
+.ticket .sum-row:last-of-type { border-bottom: 0; }
+.ticket-code { text-align: center; margin: 12px 0 4px; font-size: 13px; color: var(--brown-600); }
+.ticket-code b { display: block; font-size: 24px; letter-spacing: 3px; color: var(--brown-800); }
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 22px 22px; }
+
+@media (max-width: 960px) {
+    .booking-layout { grid-template-columns: 1fr; }
+    .summary { position: static; }
+}
+@media (max-width: 560px) {
+    .pick-fields { grid-template-columns: 1fr; }
+    .hall { padding: 20px 10px; }
+    .seat { width: 30px; height: 30px; font-size: 10px; }
+    .seat.couple { width: 64px; }
+}
+
+/* Cho phép sơ đồ ghế cuộn ngang trong khung, không làm vỡ cả trang trên điện thoại */
+.booking-layout > * { min-width: 0; }
+
+
+/* ---------- BỔ SUNG GIAO DIỆN CHỌN GHẾ JN CINEMA ---------- */
+.progress-bar { display: flex; justify-content: center; gap: 15px; padding: 20px; font-size: 14px; font-weight: bold; color: #aaa; align-items: center; flex-wrap: wrap; }
+.step { display: flex; align-items: center; gap: 8px; }
+.step.active { color: #2e7d32; }
+.step-circle { width: 24px; height: 24px; border-radius: 50%; background: #ccc; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.step.active .step-circle { background: #2e7d32; }
+.line { width: 50px; height: 2px; background: #ddd; }
+
+.main-content { display: flex; gap: 20px; padding: 0 50px 50px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+
+.left-panel { flex: 1; min-width: 300px; background: white; border-radius: 10px; padding: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.movie-header h2 { margin: 0 0 5px; color: #3e2723; }
+.movie-header p { margin: 0 0 20px; color: #777; font-size: 14px; }
+
+.filter-row { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-group { flex: 1; min-width: 200px; }
+.filter-group label { display: block; font-size: 12px; color: #777; margin-bottom: 5px; }
+.filter-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; font-weight: bold; }
+
+.time-slots { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+.time-btn { padding: 10px 15px; border: 1px solid #ddd; border-radius: 5px; background: white; cursor: pointer; text-align: center; }
+.time-btn span { display: block; font-size: 12px; color: #777; }
+.time-btn.active { background: #4e342e; color: white; border-color: #4e342e; font-weight: bold; }
+.time-btn.active span { color: #ccc; }
+
+.screen-area { border: 1px solid #e0d4c8; border-radius: 10px; padding: 30px 20px; text-align: center; background: #fcf9f5; overflow-x: auto; }
+.screen-line { border-top: 3px solid #d4c4b5; border-radius: 50% 50% 0 0 / 100% 100% 0 0; height: 20px; width: 60%; margin: 0 auto 30px; text-align: center; color: #999; font-weight: bold; font-size: 12px; padding-top: 5px; }
+
+.seat-map { display: flex; flex-direction: column; gap: 10px; align-items: center; min-width: 580px; }
+.seat-row { display: flex; gap: 30px; align-items: center; }
+.seat-block { display: flex; gap: 5px; }
+.row-label { width: 20px; font-weight: bold; color: #777; font-size: 14px; text-align: center; }
+
+.seat { width: 30px; height: 30px; border: 1px solid #ccc; border-radius: 5px; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #555; transition: 0.2s; user-select: none; }
+.seat:hover:not(.booked) { border-color: var(--amber, #ffb300); }
+
+.seat.vip { background: #ffe0b2; border-color: var(--amber, #ffb300); }
+.seat.couple { width: 65px; background: #f8bbd0; border-color: #f06292; }
+.seat.booked { background: #e0e0e0; color: #aaa; cursor: not-allowed; border-color: #ccc; }
+.seat.selected { background: #2e7d32; color: white; border-color: #2e7d32; font-weight: bold; }
+
+.legend { display: flex; justify-content: center; gap: 15px; margin-top: 30px; font-size: 12px; color: #555; padding-top: 20px; border-top: 1px dashed #ddd; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-box { width: 15px; height: 15px; border-radius: 3px; border: 1px solid #ccc; }
+
+.right-panel { width: 320px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); align-self: flex-start; }
+.ticket-header { background: #3e2723; padding: 15px; display: flex; gap: 15px; color: white; }
+.ticket-header img { width: 70px; height: 100px; border-radius: 5px; object-fit: cover; background-color: #555; }
+.ticket-header h3 { margin: 0 0 5px; font-size: 16px; }
+.ticket-header p { margin: 0; font-size: 12px; color: #ccc; }
+
+.ticket-info { padding: 20px; font-size: 14px; line-height: 2; border-bottom: 1px dashed #ddd; }
+.info-row { display: flex; justify-content: space-between; }
+.info-row span:first-child { color: #777; }
+.info-row span:last-child { font-weight: bold; text-align: right; max-width: 60%; }
+
+.ticket-footer { padding: 20px; background: #fcf9f5; }
+.total-price { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+.total-price .amount { font-size: 22px; color: #3e2723; }
+.btn-group { display: flex; gap: 10px; }
+.btn-bochon { flex: 1; padding: 12px; border: 1px solid #3e2723; background: white; border-radius: 5px; cursor: pointer; font-weight: bold; color: #3e2723; }
+.btn-xacnhan { flex: 2; padding: 12px; border: none; background: #d7ccc8; color: white; border-radius: 5px; cursor: not-allowed; font-weight: bold; transition: 0.3s; }
+.btn-xacnhan.active { background: var(--amber, #ffb300); color: #3e2723; cursor: pointer; }
+
+/* CSS CHO MODAL HOA DON */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-box {
+    background: white; width: 450px; max-width: 90%; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3); animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+.modal-header { background: #3e2723; color: var(--amber, #ffb300); padding: 15px 20px; text-align: center; }
+.modal-header h3 { margin: 0; font-size: 18px; text-transform: uppercase; }
+.modal-body { padding: 25px; color: #333; line-height: 1.8; font-size: 15px; }
+.modal-body p { margin: 5px 0; }
+.modal-footer { padding: 15px 20px; background: #f9f9f9; display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid #eee; }
+.btn-dong { padding: 10px 20px; border: 1px solid #ccc; background: white; border-radius: 5px; cursor: pointer; color: #555; font-weight: bold; }
+.btn-thanhtoan { padding: 10px 20px; border: none; background: #2e7d32; color: white; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.btn-thanhtoan:hover { background: #1b5e20; }
+
+@media (max-width: 960px) {
+    .main-content { flex-direction: column; padding: 0 20px 30px; }
+    .right-panel { width: 100%; }
+}
